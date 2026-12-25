@@ -1,0 +1,17 @@
+# Data (downloaded by scripts/download_data.py)
+data/
+
+# Python
+.venv/
+__pycache__/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
