@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 # Scripts to run, in order
 STEPS = [
     "download_data.py",
+    "build_dataset.py",
 ]
 
 
