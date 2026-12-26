@@ -1,46 +1,33 @@
 """Run the whole project: prepare the environment, then run every step."""
 
-import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+from scripts import setup_env
+
 ROOT = Path(__file__).resolve().parent
-SCRIPTS = ROOT / "scripts"
-REQUIREMENTS = ROOT / "requirements.txt"
-VENV_DIR = ROOT / ".venv"
-VENV_PYTHON = VENV_DIR / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
-# Copy of the requirements that were last installed into .venv
-INSTALLED = VENV_DIR / "installed-requirements.txt"
+# Scripts to run, in order
+STEPS = [
+    "download_data.py",
+]
 
 
-def run(python: Path, script: str) -> None:
-    """Run a script and stop the pipeline if it fails."""
+def run_step(script: str) -> None:
+    """Run a script inside .venv and stop if it fails."""
     print(f"\n==> {script}", flush=True)
-    result = subprocess.run([str(python), str(SCRIPTS / script)], cwd=ROOT)
-    if result.returncode != 0:
+    command = [str(setup_env.VENV_PYTHON), str(ROOT / "scripts" / script)]
+    if subprocess.run(command, cwd=ROOT).returncode != 0:
         sys.exit(f"\nStopped: {script} failed.")
 
 
-def environment_is_ready() -> bool:
-    """Check that .venv exists and matches requirements.txt."""
-    return (
-        VENV_PYTHON.exists()
-        and INSTALLED.exists()
-        and INSTALLED.read_bytes() == REQUIREMENTS.read_bytes()
-    )
-
-
 def main() -> None:
-    if environment_is_ready():
-        print("Environment is ready.")
-    else:
-        run(Path(sys.executable), "setup_env.py")
-        shutil.copyfile(REQUIREMENTS, INSTALLED)
+    print("==> setup_env.py", flush=True)
+    setup_env.main()
 
-    run(VENV_PYTHON, "download_data.py")
+    for script in STEPS:
+        run_step(script)
 
     print("\nAll steps completed.")
 
