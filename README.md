@@ -11,7 +11,8 @@ Requires Python 3.11 or newer.
 python3 run.py
 ```
 
-This sets up the environment and downloads the dataset.
+This sets up the environment, downloads the dataset, and builds the project
+dataset described in [docs/dataset.md](docs/dataset.md).
 
 ## Dataset
 
