@@ -98,21 +98,11 @@ The steps are listed in order, with the size of the dataset after each one.
 | 0 | Start from the raw dataset | 21,501 | 28 |
 | 1 | Keep only the 5 most frequent cities | 16,155 | 28 |
 | 2 | Remove the ownership type `udział` (1 row left), so `ownership` has two levels | 16,154 | 28 |
-| 3 | Remove 14 columns | 16,154 | 14 |
+| 3 | Keep only the 14 columns listed below | 16,154 | 14 |
 | 4 | Renumber `id` from 1 and move `price` to the last column | 16,154 | 14 |
 
 In total, **75.1%** of the raw rows remain. All other values are unchanged, and
 missing values and repeated rows are kept.
-
-### Why Columns Are Removed
-
-| Removed columns | Reason |
-|---|---|
-| `type`, `condition` | Too many missing values |
-| `buildingMaterial` | Too many missing values, and strongly related to `buildYear` |
-| `latitude`, `longitude` | Location is described by `city` and `centreDistance` |
-| `schoolDistance`, `clinicDistance`, `postOfficeDistance`, `kindergartenDistance`, `restaurantDistance`, `collegeDistance` | Weak relationship with price |
-| `hasBalcony`, `hasSecurity`, `hasStorageRoom` | Little effect on price when other features are considered |
 
 ### Project Columns
 
@@ -132,13 +122,3 @@ missing values and repeated rows are kept.
 | `hasParkingSpace` | Parking space | `no`, `yes` | 0% |
 | `hasElevator` | Elevator in the building | `yes`, `no` | 4.1% |
 | `price` | Asking price in PLN (target) | 191,000 to 3,000,000 | 0% |
-
-### Project Cities
-
-| City | Rows | Share |
-|---|---|---|
-| `warszawa` | 6,962 | 43.1% |
-| `krakow` | 3,244 | 20.1% |
-| `wroclaw` | 2,271 | 14.1% |
-| `gdansk` | 1,986 | 12.3% |
-| `lodz` | 1,691 | 10.5% |
