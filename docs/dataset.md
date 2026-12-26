@@ -1,5 +1,7 @@
 # Dataset
 
+## Original Dataset
+
 Sale offers for apartments in the 15 largest cities in Poland, collected from
 local listing websites in June 2024. Each row is one offer.
 
@@ -11,7 +13,7 @@ local listing websites in June 2024. Each row is one offer.
 | File | `apartments_pl_2024_06.csv` |
 | Size | 21,501 rows, 28 columns |
 
-## Columns
+### Columns
 
 Distances are in kilometres. Points of interest (POI) are schools, clinics, post
 offices, kindergartens, restaurants, colleges, and pharmacies.
@@ -46,7 +48,7 @@ offices, kindergartens, restaurants, colleges, and pharmacies.
 | `collegeDistance` | Distance to the nearest college | up to 5.00 | 2.7% |
 | `pharmacyDistance` | Distance to the nearest pharmacy | up to 4.80 | 0.1% |
 
-## Notes
+### Notes
 
 - Prices are asking prices, not final transaction prices.
 - Missing values are stored as empty strings. In R, read the file with
@@ -55,3 +57,29 @@ offices, kindergartens, restaurants, colleges, and pharmacies.
 - `ownership` has only 3 rows with the value `udział`.
 - Cities are not equally represented: `warszawa` has 6,962 rows and `rzeszow`
   has 163.
+
+## Project Dataset
+
+`scripts/build_dataset.py` builds `data/processed/apartments.csv` from the
+original file. It has 21,498 rows and 15 columns:
+
+`id`, `city`, `squareMeters`, `rooms`, `floor`, `floorCount`, `buildYear`,
+`buildingMaterial`, `ownership`, `centreDistance`, `poiCount`,
+`pharmacyDistance`, `hasParkingSpace`, `hasElevator`, `price`
+
+### Changes
+
+- `id` is replaced with a sequence starting from 1.
+- `price` is moved to the last column.
+- The 3 rows with the ownership type `udział` are removed, so `ownership` has
+  two levels.
+- 13 columns are removed:
+
+| Removed columns | Reason |
+|---|---|
+| `type`, `condition` | Too many missing values |
+| `latitude`, `longitude` | Location is described by `city` and `centreDistance` |
+| `schoolDistance`, `clinicDistance`, `postOfficeDistance`, `kindergartenDistance`, `restaurantDistance`, `collegeDistance` | Weak relationship with price |
+| `hasBalcony`, `hasSecurity`, `hasStorageRoom` | Little effect on price when other features are considered |
+
+All other values are unchanged. Missing values and repeated rows are kept.
