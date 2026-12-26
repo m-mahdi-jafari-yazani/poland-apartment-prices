@@ -61,7 +61,7 @@ offices, kindergartens, restaurants, colleges, and pharmacies.
 ## Project Dataset
 
 `scripts/build_dataset.py` builds `data/processed/apartments.csv` from the
-original file. It has 21,498 rows and 14 columns:
+original file. It has 16,154 rows and 14 columns:
 
 `id`, `city`, `squareMeters`, `rooms`, `floor`, `floorCount`, `buildYear`,
 `ownership`, `centreDistance`, `poiCount`, `pharmacyDistance`,
@@ -71,8 +71,9 @@ original file. It has 21,498 rows and 14 columns:
 
 - `id` is replaced with a sequence starting from 1.
 - `price` is moved to the last column.
-- The 3 rows with the ownership type `udział` are removed, so `ownership` has
-  two levels.
+- Only the 5 most frequent cities are kept.
+- Rows with the ownership type `udział` are removed, so `ownership` has two
+  levels. Only 1 such row was left in these cities.
 - 14 columns are removed:
 
 | Removed columns | Reason |
@@ -84,3 +85,26 @@ original file. It has 21,498 rows and 14 columns:
 | `hasBalcony`, `hasSecurity`, `hasStorageRoom` | Little effect on price when other features are considered |
 
 All other values are unchanged. Missing values and repeated rows are kept.
+
+### Cities
+
+After filtering, **75.1%** of the original rows remain (16,154 of 21,501).
+
+| City | Original rows | Project rows | Share of project rows |
+|---|---|---|---|
+| `warszawa` | 6,962 | 6,962 | 43.1% |
+| `krakow` | 3,245 | 3,244 | 20.1% |
+| `wroclaw` | 2,271 | 2,271 | 14.1% |
+| `gdansk` | 1,986 | 1,986 | 12.3% |
+| `lodz` | 1,691 | 1,691 | 10.5% |
+| `bydgoszcz` | 937 | removed | |
+| `gdynia` | 828 | removed | |
+| `poznan` | 793 | removed | |
+| `szczecin` | 647 | removed | |
+| `katowice` | 593 | removed | |
+| `lublin` | 574 | removed | |
+| `czestochowa` | 385 | removed | |
+| `bialystok` | 231 | removed | |
+| `radom` | 195 | removed | |
+| `rzeszow` | 163 | removed | |
+| **Total** | **21,501** | **16,154** | **100%** |
