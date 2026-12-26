@@ -61,11 +61,11 @@ offices, kindergartens, restaurants, colleges, and pharmacies.
 ## Project Dataset
 
 `scripts/build_dataset.py` builds `data/processed/apartments.csv` from the
-original file. It has 21,498 rows and 15 columns:
+original file. It has 21,498 rows and 14 columns:
 
 `id`, `city`, `squareMeters`, `rooms`, `floor`, `floorCount`, `buildYear`,
-`buildingMaterial`, `ownership`, `centreDistance`, `poiCount`,
-`pharmacyDistance`, `hasParkingSpace`, `hasElevator`, `price`
+`ownership`, `centreDistance`, `poiCount`, `pharmacyDistance`,
+`hasParkingSpace`, `hasElevator`, `price`
 
 ### Changes
 
@@ -73,11 +73,12 @@ original file. It has 21,498 rows and 15 columns:
 - `price` is moved to the last column.
 - The 3 rows with the ownership type `udział` are removed, so `ownership` has
   two levels.
-- 13 columns are removed:
+- 14 columns are removed:
 
 | Removed columns | Reason |
 |---|---|
 | `type`, `condition` | Too many missing values |
+| `buildingMaterial` | Too many missing values, and strongly related to `buildYear` |
 | `latitude`, `longitude` | Location is described by `city` and `centreDistance` |
 | `schoolDistance`, `clinicDistance`, `postOfficeDistance`, `kindergartenDistance`, `restaurantDistance`, `collegeDistance` | Weak relationship with price |
 | `hasBalcony`, `hasSecurity`, `hasStorageRoom` | Little effect on price when other features are considered |

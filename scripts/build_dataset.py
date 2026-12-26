@@ -15,7 +15,6 @@ COLUMNS = [
     "floor",
     "floorCount",
     "buildYear",
-    "buildingMaterial",
     "ownership",
     "centreDistance",
     "poiCount",
